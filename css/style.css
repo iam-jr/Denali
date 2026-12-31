@@ -1553,7 +1553,7 @@ header nav ul li a:hover::after {
     color: #9ab0b9;
     line-height: 1.4;
 }
-}
+
 
 .top-trends {
     padding: 80px 20px;
@@ -1906,10 +1906,10 @@ footer {
 
 .social-media a img:hover {
     transform: scale(1.2);
-}
-    align-items: center;
+     align-items: center;
     margin-left: 1248px;
 }
+
 
 social-media a {
     color: #ffffff;
@@ -2366,16 +2366,25 @@ header .nav-panel > a {
     padding: 10px 11px;
     border: 0;
     border-radius: 8px;
-    color: #eef4ff;
+    color: #eef4ff !important;
+    -webkit-text-fill-color: #eef4ff;
     font-size: clamp(11px, 1vw, 13px);
     letter-spacing: 0.06em;
     white-space: nowrap;
     transition: color 0.2s ease, background 0.2s ease;
 }
 
+header .nav-panel > a:visited,
+header .nav-panel > a:active,
+header .nav-panel > a:focus {
+    color: #eef4ff !important;
+    -webkit-text-fill-color: #eef4ff;
+}
+
 header .nav-panel > a:hover {
     background: rgba(125, 211, 232, 0.08);
-    color: #ffffff;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff;
 }
 
 header .topbar .hamburger:focus-visible,
