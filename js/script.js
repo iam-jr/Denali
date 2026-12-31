@@ -10,10 +10,17 @@ document.addEventListener('DOMContentLoaded', function() {
     const hamburger = document.querySelector('.topbar .hamburger') || document.querySelector('.hamburger');
     const navPanel = document.querySelector('.nav-panel');
     if (hamburger && navPanel) {
+        const closeNavPanel = () => {
+            navPanel.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.setAttribute('aria-label', 'Abrir menú');
+        };
+
         hamburger.addEventListener('click', function() {
             const expanded = this.getAttribute('aria-expanded') === 'true';
+            navPanel.classList.toggle('open', !expanded);
             this.setAttribute('aria-expanded', (!expanded).toString());
-            navPanel.classList.toggle('open');
+            this.setAttribute('aria-label', expanded ? 'Abrir menú' : 'Cerrar menú');
         });
 
         // Close menu when clicking outside the header nav area
@@ -21,17 +28,20 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!navPanel.classList.contains('open')) return;
             const clickedInsideMenu = navPanel.contains(event.target) || hamburger.contains(event.target);
             if (!clickedInsideMenu) {
-                navPanel.classList.remove('open');
-                hamburger.setAttribute('aria-expanded', 'false');
+                closeNavPanel();
             }
         });
 
         // Close menu when clicking links
         navPanel.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navPanel.classList.remove('open');
-                hamburger.setAttribute('aria-expanded', 'false');
-            });
+            link.addEventListener('click', closeNavPanel);
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && navPanel.classList.contains('open')) {
+                closeNavPanel();
+                hamburger.focus();
+            }
         });
     }
 
@@ -158,68 +168,3 @@ function toggleRadio() {
     }
 }
 
-// Search overlay functionality
-document.addEventListener('DOMContentLoaded', function() {
-    const searchBtn = document.querySelector('.topbar .search-btn') || document.querySelector('.search-btn');
-    const overlay = document.getElementById('searchOverlay');
-    const input = document.getElementById('searchInput');
-    const results = document.getElementById('searchResults');
-    const closeBtn = document.querySelector('.search-close');
-
-    const CATALOG = [
-        { name: 'Hoodie Denali', url: 'product-detail1.html', img: 'img/denali-prod-1.png' },
-        { name: 'Camisa Oversized', url: 'product-detail3.html', img: 'img/denali-prod-2.png' },
-        { name: 'Hoodie Edición Luna', url: 'product-detail2.html', img: 'img/denali-prod-3.png' },
-        { name: 'Sudadera Básica', url: 'product-detail1.html', img: 'img/denali-prod-2.png' },
-        { name: 'Pantalón Track', url: 'product-detail3.html', img: 'img/denali-prod-1.png' },
-        { name: 'Chaqueta Envolvente', url: 'product-detail2.html', img: 'img/denali-prod-3.png' },
-        { name: 'Camiseta Premium', url: 'product-detail1.html', img: 'img/denali-prod-1.png' }
-    ];
-
-    function render(list) {
-        if (!results) return;
-        results.innerHTML = list.length ? list.map(p => (
-            `<a class="result" href="${p.url}">`
-            + `<img src="${p.img}" alt="${p.name}">`
-            + `<div class="meta"><div class="title">${p.name}</div><div class="hint">Ver producto</div></div>`
-            + `</a>`
-        )).join('') : '<div class="no-results">Sin resultados</div>';
-    }
-
-    function openSearch() {
-        if (!overlay) return;
-        overlay.classList.add('active');
-        overlay.setAttribute('aria-hidden', 'false');
-        if (input) {
-            input.value = '';
-            render(CATALOG.slice(0, 6));
-            setTimeout(() => input.focus(), 50);
-        }
-    }
-
-    function closeSearch() {
-        if (!overlay) return;
-        overlay.classList.remove('active');
-        overlay.setAttribute('aria-hidden', 'true');
-    }
-
-    if (searchBtn && overlay) {
-        searchBtn.addEventListener('click', openSearch);
-    }
-    closeBtn && closeBtn.addEventListener('click', closeSearch);
-    overlay && overlay.addEventListener('click', (e) => { if (e.target === overlay) closeSearch(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSearch(); });
-
-    input && input.addEventListener('input', (e) => {
-        const normalize = (value) => value
-            .toLowerCase()
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '');
-
-        const q = normalize(e.target.value.trim());
-        const list = q
-            ? CATALOG.filter(p => normalize(p.name).includes(q))
-            : CATALOG.slice(0, 6);
-        render(list);
-    });
-});
