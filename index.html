@@ -210,7 +210,8 @@
             font-weight: 600;
         }
 
-        .card-payment-form input {
+        .card-payment-form input,
+        .card-payment-form select {
             width: 100%;
             box-sizing: border-box;
             padding: 11px 12px;
@@ -222,7 +223,8 @@
             outline: none;
         }
 
-        .card-payment-form input:focus {
+        .card-payment-form input:focus,
+        .card-payment-form select:focus {
             border-color: #9cc7ff;
             box-shadow: 0 0 0 3px rgba(156, 199, 255, 0.12);
         }
@@ -435,8 +437,8 @@
                 <h3>INFORMACIÓN</h3>
                 <ul>
                     <li><a href="#" class="footer-info-link" data-modal-title="Sobre Nosotros" data-modal-message="DENALI es una marca de moda inspirada en Puerto Rico.">Sobre Nosotros</a></li>
-                    <li><a href="#" class="footer-info-link" data-modal-title="Política de Privacidad" data-modal-message="Este sitio no tiene formularios de datos personales ni pagos integrados." data-modal-link="https://www.instagram.com/__denali">Política de Privacidad</a></li>
-                    <li><a href="#" class="footer-info-link" data-modal-title="Términos y Condiciones" data-modal-message="La web no publica condiciones de compra. Confirma precio, disponibilidad, pago y devoluciones por Instagram antes de ordenar." data-modal-link="https://www.instagram.com/__denali">Términos y Condiciones</a></li>
+                    <li><a href="#" class="footer-info-link" data-modal-title="Política de Privacidad" data-modal-message="Los campos de cuenta y pago que aparecen en esta página forman parte de una maqueta: actualmente, los datos ingresados no se guardan en un servidor. Antes de habilitar compras reales, esta política se actualizará." data-modal-link="https://www.instagram.com/__denali">Política de Privacidad</a></li>
+                    <li><a href="#" class="footer-info-link" data-modal-title="Términos y Condiciones" data-modal-message="Esta página complementa la historia de la compra: completar un formulario no procesa ni confirma una compra. Antes de ordenar, confirme por la talla del producto, las condiciones de cambios o devoluciones." data-modal-link="https://www.instagram.com/__denali">Términos y Condiciones</a></li>
                     <li><a href="#" class="footer-info-link" data-modal-title="Contacto" data-modal-message="Para consultas, escríbenos por Instagram: @__denali." data-modal-link="https://www.instagram.com/__denali">Contacto</a></li>
                 </ul>
             </div>
@@ -446,7 +448,7 @@
                 <h3>SOPORTE</h3>
                 <ul>
                     <li><a href="#" class="footer-info-link" data-modal-title="Preguntas Frecuentes" data-modal-message="¿Dudas sobre tallas, productos o pedidos? Escríbenos por Instagram." data-modal-link="https://www.instagram.com/__denali">Preguntas Frecuentes</a></li>
-                    <li><a href="#" class="footer-info-link" data-modal-title="Información de Envíos" data-modal-message="La web no especifica costos ni plazos de envío. Confírmalos por Instagram antes de comprar." data-modal-link="https://www.instagram.com/__denali">Información de Envíos</a></li>
+                    <li><a href="#" class="footer-info-link" data-modal-title="Información de Envíos" data-modal-message="La web no especifica costos. Confírmalos por Instagram antes de comprar." data-modal-link="https://www.instagram.com/__denali">Información de Envíos</a></li>
                 </ul>
             </div>
 
@@ -519,6 +521,18 @@
                     Next
                 </button>
                 <div id="cardAccountDetails" class="card-account-details" hidden>
+                    <label>
+                        Talla del producto
+                        <select name="product_size" required>
+                            <option value="" selected disabled>Selecciona una talla</option>
+                            <option value="XS">XS</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                    </label>
                     <label>
                         Correo electrónico
                         <input type="email" name="account_email" autocomplete="email" required>
