@@ -47,63 +47,192 @@
             z-index: -2;
             pointer-events: none;
         }
+
+        .footer-info-overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(4, 10, 18, 0.75);
+            z-index: 1200;
+        }
+
+        .footer-info-overlay.active {
+            display: flex;
+        }
+
+        .footer-info-modal {
+            width: min(92vw, 520px);
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            background: linear-gradient(160deg, rgba(12, 21, 36, 0.96), rgba(8, 14, 24, 0.96));
+            border: 1px solid rgba(156, 199, 255, 0.28);
+            border-radius: 14px;
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+            color: #eef4ff;
+            padding: 22px 22px 18px;
+            position: relative;
+        }
+
+        .footer-info-modal h3 {
+            margin: 0 0 10px;
+            font-size: 1.35rem;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-info-modal p {
+            margin: 0;
+            color: rgba(238, 244, 255, 0.9);
+            line-height: 1.6;
+        }
+
+        .footer-info-action {
+            display: inline-block;
+            margin-top: 16px;
+            color: #9cc7ff;
+            font-weight: 600;
+        }
+
+        .footer-info-action[hidden] {
+            display: none;
+        }
+
+        .purchase-modal-actions[hidden] {
+            display: none;
+        }
+
+        .purchase-product-details[hidden] {
+            display: none;
+        }
+
+        .purchase-product-details {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .purchase-product-image-frame {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border: 1px solid rgba(156, 199, 255, 0.24);
+            border-radius: 12px;
+            background: radial-gradient(ellipse at center, #111b29 0%, #05080c 76%);
+            box-shadow: inset 0 0 28px rgba(156, 199, 255, 0.08), 0 12px 28px rgba(0, 0, 0, 0.28);
+        }
+
+        .purchase-product-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .purchase-product-image-frame:hover .purchase-product-image {
+            transform: scale(1.025);
+        }
+
+        .purchase-product-description {
+            margin: 0 0 18px !important;
+            padding: 34px 20px 20px;
+            border: 1px solid rgba(156, 199, 255, 0.24);
+            border-radius: 14px;
+            background:
+                radial-gradient(ellipse at top right, rgba(156, 199, 255, 0.14), transparent 55%),
+                linear-gradient(145deg, rgba(17, 29, 46, 0.96), rgba(7, 12, 20, 0.96));
+            color: #f3f6fc !important;
+            font-family: Arial, sans-serif;
+            font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+            font-weight: 700;
+            line-height: 1.5;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 255, 255, 0.06);
+        }
+
+        .purchase-product-description::before {
+            content: "DETALLES DEL PRODUCTO";
+            display: block;
+            margin-bottom: 8px;
+            color: #9cc7ff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+        }
+
+        .purchase-modal-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .purchase-modal-button {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(156, 199, 255, 0.4);
+            border-radius: 8px;
+            background: rgba(156, 199, 255, 0.12);
+            color: #eef4ff;
+            font-family: inherit;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .purchase-modal-button:hover {
+            background: rgba(156, 199, 255, 0.22);
+        }
+
+        .footer-info-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .footer-info-close:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
     </style>
 </head>
 <body>
     <!-- Fondo de estrellas animadas -->
     <div class="layer-glow" aria-hidden="true"></div>
 
-    <!-- Header (idéntico al de products.html) -->
+    <!-- Header -->
     <header>
         <div class="topbar">
-            <button class="search-btn" aria-label="Buscar">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <path d="M21 21l-4.3-4.3"></path>
-                </svg>
-            </button>
-            <div class="logo">
+            <a class="logo" href="index.html" aria-label="Inicio DENALI">
                 <img src="img/logodenaliognb.png" alt="DENALI">
-            </div>
-            <button class="hamburger" aria-label="Menú" aria-expanded="false">
+            </a>
+            <button type="button" class="hamburger" aria-label="Abrir menú" aria-controls="primaryNav" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
         </div>
 
-        <nav class="nav-panel" aria-label="Menú de navegación">
-            <a href="products.html">Tienda</a>
-            <a href="men-tops.html">Para él</a>
-            <a href="women-tops.html">Para ella</a>
-            <a href="FAQ.html">FAQ</a>
-            <a href="shipping.html">Envíos</a>
-            <div class="nav-panel-footer">
-                <div class="nav-footer-links">
-                    <a href="https://www.instagram.com/__denali" target="_blank">Instagram</a>
-                    <a href="#">Twitter</a>
-                    <a href="#">TikTok</a>
-                </div>
-                <div class="nav-footer-copy">© 2026 DENALI LUXURY</div>
-            </div>
+        <nav id="primaryNav" class="nav-panel" aria-label="Navegación principal">
+            <a href="#categories">Tienda</a>
+            <a href="#featured">Mercancia</a>
+            <a href="#about">Sobre Denali</a>
+            <a href="#instagram">Instagram</a>
+            <a href="#footer">Contacto</a>
         </nav>
     </header>
 
-    <!-- Search Overlay -->
-    <div id="searchOverlay" class="search-overlay" aria-hidden="true">
-        <div class="search-modal">
-            <button class="search-close" aria-label="Cerrar búsqueda">&times;</button>
-            <div class="search-input-row">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <path d="M21 21l-4.3-4.3"></path>
-                </svg>
-                <input id="searchInput" type="text" placeholder="Buscar productos..." autocomplete="off" />
-            </div>
-            <div id="searchResults" class="search-results"></div>
-            <div class="search-footer">Sugerencias: Hoodie, Camisa, Chaqueta</div>
-        </div>
-    </div>
     <section class="hero-section">
         <div class="hero-container">
             <!-- Left Content -->
@@ -118,7 +247,7 @@
                 </p>
 
                 <div class="hero-cta-group">
-                    <a href="products.html" class="btn btn-primary">
+                    <a href="#featured" class="btn btn-primary">
                         EXPLORAR COLECCIÓN
                     </a>
                     <a href="#about" class="btn btn-ghost">
@@ -152,8 +281,8 @@
                 <div class="about-highlights">
                     <div class="highlight-item">
                         <span class="highlight-icon">🚚</span>
-                        <h3>Envío Express Gratis</h3>
-                        <p>Entrega rápida y segura en todas tus compras</p>
+                        <h3>Envío Express</h3>
+                        <p>Entrega segura en todas tus compras</p>
                     </div>
                     <div class="highlight-item">
                         <span class="highlight-icon">🛡️</span>
@@ -178,7 +307,7 @@
     </section>
 
     <!-- Categories Section -->
-    <section class="categories-section">
+    <section class="categories-section" id="categories">
         <div class="categories-container">
             <div class="section-header">
                 <h2 class="section-title">COLECCIONES</h2>
@@ -186,30 +315,6 @@
             </div>
 
             <div class="categories-grid">
-                <a href="men-tops.html" class="category-card">
-                    <div class="category-card-content">
-                        <span class="category-icon">👔</span>
-                        <h3>HOMBRE</h3>
-                        <p>Sastrería urbana y premium</p>
-                    </div>
-                </a>
-
-                <a href="women-tops.html" class="category-card">
-                    <div class="category-card-content">
-                        <span class="category-icon">✨</span>
-                        <h3>MUJER</h3>
-                        <p>Elegancia arquitectónica</p>
-                    </div>
-                </a>
-
-                <a href="products.html#kids" class="category-card">
-                    <div class="category-card-content">
-                        <span class="category-icon">🧢</span>
-                        <h3>KIDS</h3>
-                        <p>Mini drops con actitud</p>
-                    </div>
-                </a>
-
                 <a href="#" class="category-card">
                     <div class="category-card-content">
                         <span class="category-icon">⚡</span>
@@ -222,84 +327,52 @@
     </section>
 
     <!-- Featured Products Section -->
-<section class="featured-section">
+<section class="featured-section" id="featured">
     <div class="featured-container">
-        <h2>NUEVOS LANZAMIENTOS</h2>
+        <h2>NUEVA MERCANCIA</h2>
         <div class="featured-items">
             <div class="product">
                 <img src="img/denali-prod-1.png" alt="Hoodie Denali">
                 <h4>Hoodie Denali</h4>
-                <p class="product-description">Diseño premium con excelencia</p>
+                <p class="product-description">Hoodie negro con el logotipo DENALI con un diseño gráfico.</p>
                 <a href="product-detail1.html" class="product-link">COMPRAR AHORA</a>
             </div>
             <div class="product">
                 <img src="img/denali-prod-2.png" alt="Camisa Oversized">
-                <h4>Camisa Oversized</h4>
-                <p class="product-description">Ajuste relajado de lujo</p>
+                <h4>Hoodie Overthinking</h4>
+                <p class="product-description">Hoodie negro con gráfico OVERTHINKING y un arte lunar.</p>
                 <a href="product-detail3.html" class="product-link">COMPRAR AHORA</a>
             </div>
-            <div class="product">
-                <img src="img/denali-prod-3.png" alt="Hoodie Edición Luna">
-                <h4>Hoodie Edición Luna</h4>
-                <p class="product-description">Pieza de edición limitada</p>
-                <a href="product-detail2.html" class="product-link">COMPRAR AHORA</a>
-            </div>
-            <div class="product">
-                <img src="img/denali-prod-2.png" alt="Sudadera Básica">
-                <h4>Sudadera Básica</h4>
-                <p class="product-description">Algodón puro y minimalista</p>
-                <a href="product-detail1.html" class="product-link">COMPRAR AHORA</a>
-            </div>
-            <div class="product">
-                <img src="img/denali-prod-1.png" alt="Pantalón Track">
-                <h4>Pantalón Track</h4>
-                <p class="product-description">Corte relajado premium</p>
-                <a href="product-detail3.html" class="product-link">COMPRAR AHORA</a>
-            </div>
-            <div class="product">
-                <img src="img/denali-prod-3.png" alt="Chaqueta Envolvente">
-                <h4>Chaqueta Envolvente</h4>
-                <p class="product-description">Lujo y comodidad absoluta</p>
-                <a href="product-detail2.html" class="product-link">COMPRAR AHORA</a>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Newsletter Section -->
-<section class="newsletter-section">
+<!-- Contact Section -->
+<section class="newsletter-section" id="instagram">
     <div class="newsletter-container">
-        <h2>MANTENTE CONECTADO</h2>
-        <p>Suscríbete para recibir actualizaciones sobre nuevos lanzamientos y drops exclusivos</p>
-        <form class="newsletter-form">
-            <input type="email" placeholder="Ingresa tu email" required>
-            <button type="submit">SUSCRIBIRSE</button>
-        </form>
+        <h2>INSTAGRAM</h2>
+        <p>
+            <a href="https://www.instagram.com/__denali" target="_blank" rel="noopener noreferrer" aria-label="Instagram Denali">
+                <i class="fab fa-instagram" aria-hidden="true" style="color: #E1306C; font-size: 48px;"></i>
+            </a>
+        </p>
     </div>
 </section>
 
     <!-- Footer -->
-    <footer>
+    <footer id="footer">
         <div class="footer-right">
             <!-- Shop Links -->
-            <div class="footer-section">
-                <h3>TIENDA</h3>
-                <ul>
-                    <li><a href="products.html">Todos los Productos</a></li>
-                    <li><a href="men-tops.html">Para Él</a></li>
-                    <li><a href="women-tops.html">Para Ella</a></li>
-                    <li><a href="#">Accesorios</a></li>
-                </ul>
-            </div>
 
             <!-- Company Information Links -->
             <div class="footer-section">
                 <h3>INFORMACIÓN</h3>
                 <ul>
-                    <li><a href="#">Sobre Nosotros</a></li>
-                    <li><a href="privacy.html">Política de Privacidad</a></li>
-                    <li><a href="#">Términos y Condiciones</a></li>
-                    <li><a href="#">Contacto</a></li>
+                    <li><a href="#" class="footer-info-link" data-modal-title="Sobre Nosotros" data-modal-message="DENALI es una marca de moda inspirada en Puerto Rico.">Sobre Nosotros</a></li>
+                    <li><a href="#" class="footer-info-link" data-modal-title="Política de Privacidad" data-modal-message="Este sitio no tiene formularios de datos personales ni pagos integrados." data-modal-link="https://www.instagram.com/__denali">Política de Privacidad</a></li>
+                    <li><a href="#" class="footer-info-link" data-modal-title="Términos y Condiciones" data-modal-message="La web no publica condiciones de compra. Confirma precio, disponibilidad, pago y devoluciones por Instagram antes de ordenar." data-modal-link="https://www.instagram.com/__denali">Términos y Condiciones</a></li>
+                    <li><a href="#" class="footer-info-link" data-modal-title="Contacto" data-modal-message="Para consultas, escríbenos por Instagram: @__denali." data-modal-link="https://www.instagram.com/__denali">Contacto</a></li>
                 </ul>
             </div>
 
@@ -307,10 +380,8 @@
             <div class="footer-section">
                 <h3>SOPORTE</h3>
                 <ul>
-                    <li><a href="faq.html">Preguntas Frecuentes</a></li>
-                    <li><a href="#">Información de Envíos</a></li>
-                    <li><a href="#">Devoluciones</a></li>
-                    <li><a href="#">Guía de Tallas</a></li>
+                    <li><a href="#" class="footer-info-link" data-modal-title="Preguntas Frecuentes" data-modal-message="¿Dudas sobre tallas, productos o pedidos? Escríbenos por Instagram." data-modal-link="https://www.instagram.com/__denali">Preguntas Frecuentes</a></li>
+                    <li><a href="#" class="footer-info-link" data-modal-title="Información de Envíos" data-modal-message="La web no especifica costos ni plazos de envío. Confírmalos por Instagram antes de comprar." data-modal-link="https://www.instagram.com/__denali">Información de Envíos</a></li>
                 </ul>
             </div>
 
@@ -318,17 +389,36 @@
             <div class="footer-section">
                 <h3>SÍGUENOS</h3>
                 <ul>
-                    <li><a href="https://www.instagram.com/__denali" target="_blank">Instagram</a></li>
-                    <li><a href="#">Twitter</a></li>
-                    <li><a href="#">TikTok</a></li>
+                    <li><a href="https://www.instagram.com/__denali" class="footer-info-link" data-modal-title="Instagram" data-modal-message="Visita la cuenta de DENALI en Instagram." data-modal-link="https://www.instagram.com/__denali">Instagram</a></li>
                 </ul>
             </div>
         </div>
         
         <div class="footer-bottom">
-            <p>&copy; 2024 DENALI LUXURY. Todos los derechos reservados.</p>
+            <p>&copy; Denali. Todos los derechos reservados.</p>
         </div>
     </footer>
+
+    <div id="footerInfoModal" class="footer-info-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="footerInfoTitle">
+        <div class="footer-info-modal">
+            <button type="button" class="footer-info-close" id="footerInfoClose" aria-label="Cerrar ventana">&times;</button>
+            <h3 id="footerInfoTitle"></h3>
+            <p id="footerInfoMessage"></p>
+            <div id="purchaseProductDetails" class="purchase-product-details" hidden>
+                <div class="purchase-product-image-frame">
+                    <img id="purchaseProductImage" class="purchase-product-image" alt="">
+                </div>
+                <div>
+                    <p id="purchaseProductDescription" class="purchase-product-description"></p>
+                    <p>Consulta tu tamaño y pide tu pedido en el boton de abajo.</p>
+                </div>
+            </div>
+            <a id="footerInfoAction" class="footer-info-action" hidden target="_blank" rel="noopener noreferrer">Visitar Instagram</a>
+            <div id="purchaseModalActions" class="purchase-modal-actions" hidden>
+                <a class="purchase-modal-button" href="https://www.instagram.com/__denali" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+        </div>
+    </div>
 
     <script>
         // Mobile Menu Toggle
@@ -362,6 +452,115 @@
         
         updateCartBadge();
         window.addEventListener('cartUpdated', updateCartBadge);
+
+        const footerInfoLinks = document.querySelectorAll('.footer-info-link');
+        const footerInfoModal = document.getElementById('footerInfoModal');
+        const footerInfoClose = document.getElementById('footerInfoClose');
+        const footerInfoTitle = document.getElementById('footerInfoTitle');
+        const footerInfoMessage = document.getElementById('footerInfoMessage');
+        const footerInfoAction = document.getElementById('footerInfoAction');
+        const purchaseModalActions = document.getElementById('purchaseModalActions');
+        const purchaseProductDetails = document.getElementById('purchaseProductDetails');
+        const purchaseProductImage = document.getElementById('purchaseProductImage');
+        const purchaseProductDescription = document.getElementById('purchaseProductDescription');
+        let lastFooterInfoTrigger = null;
+
+        function closeFooterInfoModal() {
+            if (!footerInfoModal) return;
+            footerInfoModal.classList.remove('active');
+            footerInfoModal.setAttribute('aria-hidden', 'true');
+            if (lastFooterInfoTrigger) {
+                lastFooterInfoTrigger.focus();
+            }
+        }
+
+        if (footerInfoLinks.length && footerInfoModal) {
+            footerInfoLinks.forEach((link) => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    lastFooterInfoTrigger = link;
+
+                    if (footerInfoTitle) {
+                        footerInfoTitle.textContent = link.dataset.modalTitle || 'Información';
+                    }
+                    if (footerInfoMessage) {
+                        footerInfoMessage.textContent = link.dataset.modalMessage || 'Contenido disponible pronto.';
+                    }
+                    if (footerInfoAction) {
+                        const actionUrl = link.dataset.modalLink;
+                        footerInfoAction.hidden = !actionUrl;
+                        if (actionUrl) {
+                            footerInfoAction.href = actionUrl;
+                        }
+                    }
+                    if (purchaseModalActions) {
+                        purchaseModalActions.hidden = true;
+                    }
+                    if (purchaseProductDetails) {
+                        purchaseProductDetails.hidden = true;
+                    }
+                    footerInfoModal.classList.add('active');
+                    footerInfoModal.setAttribute('aria-hidden', 'false');
+                    if (footerInfoClose) {
+                        footerInfoClose.focus();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.product-link').forEach((link) => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    lastFooterInfoTrigger = link;
+
+                    const product = link.closest('.product');
+                    const productName = product ? product.querySelector('h4') : null;
+                    const productImage = product ? product.querySelector('img') : null;
+                    const productDescription = product ? product.querySelector('.product-description') : null;
+                    if (footerInfoTitle) {
+                        footerInfoTitle.textContent = productName ? productName.textContent.trim() : 'Producto';
+                    }
+                    if (footerInfoMessage) {
+                        footerInfoMessage.textContent = '';
+                    }
+                    if (purchaseProductImage && productImage) {
+                        purchaseProductImage.src = productImage.src;
+                        purchaseProductImage.alt = productImage.alt;
+                    }
+                    if (purchaseProductDescription) {
+                        purchaseProductDescription.textContent = productDescription ? productDescription.textContent.trim() : '';
+                    }
+                    if (purchaseProductDetails) {
+                        purchaseProductDetails.hidden = false;
+                    }
+                    if (footerInfoAction) {
+                        footerInfoAction.hidden = true;
+                    }
+                    if (purchaseModalActions) {
+                        purchaseModalActions.hidden = false;
+                    }
+
+                    footerInfoModal.classList.add('active');
+                    footerInfoModal.setAttribute('aria-hidden', 'false');
+                    if (footerInfoClose) {
+                        footerInfoClose.focus();
+                    }
+                });
+            });
+
+            footerInfoClose && footerInfoClose.addEventListener('click', closeFooterInfoModal);
+
+            footerInfoModal.addEventListener('click', (event) => {
+                if (event.target === footerInfoModal) {
+                    closeFooterInfoModal();
+                }
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closeFooterInfoModal();
+                }
+            });
+        }
     </script>
     <script>
         // Register Service Worker for PWA
