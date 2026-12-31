@@ -164,12 +164,16 @@
 
         .purchase-modal-actions {
             display: grid;
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
             gap: 12px;
             margin-top: 18px;
         }
 
         .purchase-modal-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             width: 100%;
             padding: 12px 16px;
             border: 1px solid rgba(156, 199, 255, 0.4);
@@ -185,6 +189,69 @@
 
         .purchase-modal-button:hover {
             background: rgba(156, 199, 255, 0.22);
+        }
+
+        .payment-modal-button {
+            border: 0;
+            font-family: inherit;
+        }
+
+        .card-payment-form {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .card-payment-form label {
+            display: grid;
+            gap: 6px;
+            color: #eef4ff;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .card-payment-form input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px 12px;
+            border: 1px solid rgba(156, 199, 255, 0.32);
+            border-radius: 8px;
+            background: rgba(4, 10, 18, 0.72);
+            color: #ffffff;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .card-payment-form input:focus {
+            border-color: #9cc7ff;
+            box-shadow: 0 0 0 3px rgba(156, 199, 255, 0.12);
+        }
+
+        .card-payment-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .card-payment-submit {
+            border: 0;
+            cursor: pointer;
+        }
+
+        .card-payment-note {
+            margin-top: 12px !important;
+            color: #9cc7ff !important;
+            font-size: 0.78rem;
+        }
+
+        .card-account-details[hidden] {
+            display: none;
+        }
+
+        .card-account-details {
+            display: grid;
+            gap: 12px;
+            margin-top: 16px;
         }
 
         .footer-info-close {
@@ -225,10 +292,8 @@
         </div>
 
         <nav id="primaryNav" class="nav-panel" aria-label="Navegación principal">
-            <a href="#categories">Tienda</a>
             <a href="#featured">Mercancia</a>
             <a href="#about">Sobre Denali</a>
-            <a href="#instagram">Instagram</a>
             <a href="#footer">Contacto</a>
         </nav>
     </header>
@@ -415,8 +480,86 @@
             </div>
             <a id="footerInfoAction" class="footer-info-action" hidden target="_blank" rel="noopener noreferrer">Visitar Instagram</a>
             <div id="purchaseModalActions" class="purchase-modal-actions" hidden>
-                <a class="purchase-modal-button" href="https://www.instagram.com/__denali" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a class="purchase-modal-button" href="https://www.instagram.com/__denali" target="_blank" rel="noopener noreferrer" aria-label="Pedir por Instagram">
+                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                    Instagram
+                </a>
+                <button type="button" id="openCardPayment" class="purchase-modal-button payment-modal-button" aria-label="Pagar con tarjeta">
+                    <i class="fas fa-credit-card" aria-hidden="true"></i>
+                </button>
             </div>
+        </div>
+    </div>
+
+    <div id="cardPaymentModal" class="footer-info-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cardPaymentTitle">
+        <div class="footer-info-modal">
+            <button type="button" class="footer-info-close" id="cardPaymentClose" aria-label="Cerrar ventana">&times;</button>
+            <h3 id="cardPaymentTitle">Pago seguro con tarjeta</h3>
+            <p>Después de seleccionar el boton, podrás completar los datos de su cuenta. Recuerda ingresar la dirección de envío.</p>
+            <form id="cardPaymentForm" class="card-payment-form" autocomplete="off">
+                <label>
+                    Nombre en la tarjeta
+                    <input type="text" name="card_name" placeholder="Ej. Juan Pérez" maxlength="80">
+                </label>
+                <label>
+                    Número de tarjeta
+                    <input type="text" name="card_number" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000">
+                </label>
+                <div class="card-payment-row">
+                    <label>
+                        Expiración
+                        <input type="text" name="card_exp" inputmode="numeric" maxlength="5" placeholder="MM/AA">
+                    </label>
+                    <label>
+                        CVC
+                        <input type="text" name="card_cvc" inputmode="numeric" maxlength="4" placeholder="CVC">
+                    </label>
+                </div>
+                <button type="button" id="showAccountFields" class="purchase-modal-button card-payment-submit">
+                    Next
+                </button>
+                <div id="cardAccountDetails" class="card-account-details" hidden>
+                    <label>
+                        Correo electrónico
+                        <input type="email" name="account_email" autocomplete="email" required>
+                    </label>
+                    <label>
+                        Teléfono con código de país
+                        <input type="tel" name="account_phone" autocomplete="tel" placeholder="Ej. +1 800 232 1234" required>
+                    </label>
+                    <label>
+                        País o territorio
+                        <input type="text" name="shipping_country" autocomplete="country-name" placeholder="Escribe tu país o territorio" required>
+                    </label>
+                    <label>
+                        Dirección (calle y número)
+                        <input type="text" name="shipping_address" autocomplete="address-line1" required>
+                    </label>
+                    <label>
+                        Apartamento, unidad o referencia (opcional)
+                        <input type="text" name="shipping_address2" autocomplete="address-line2">
+                    </label>
+                    <div class="card-payment-row">
+                        <label>
+                            Ciudad
+                            <input type="text" name="shipping_city" autocomplete="address-level2" required>
+                        </label>
+                        <label>
+                            Estado, provincia o región (si aplica)
+                            <input type="text" name="shipping_region" autocomplete="address-level1">
+                        </label>
+                    </div>
+                    <label>
+                        Código postal (si aplica)
+                        <input type="text" name="shipping_postal_code" autocomplete="postal-code">
+                    </label>
+                    <button type="submit" class="purchase-modal-button card-payment-submit">
+                        <i class="fas fa-lock" aria-hidden="true"></i>
+                        Open Account
+                    </button>
+                </div>
+            </form>
+            <p id="cardPaymentStatus" class="card-payment-note" role="status" aria-live="polite"></p>
         </div>
     </div>
 
@@ -463,6 +606,13 @@
         const purchaseProductDetails = document.getElementById('purchaseProductDetails');
         const purchaseProductImage = document.getElementById('purchaseProductImage');
         const purchaseProductDescription = document.getElementById('purchaseProductDescription');
+        const openCardPayment = document.getElementById('openCardPayment');
+        const cardPaymentModal = document.getElementById('cardPaymentModal');
+        const cardPaymentClose = document.getElementById('cardPaymentClose');
+        const cardPaymentForm = document.getElementById('cardPaymentForm');
+        const cardPaymentStatus = document.getElementById('cardPaymentStatus');
+        const showAccountFields = document.getElementById('showAccountFields');
+        const cardAccountDetails = document.getElementById('cardAccountDetails');
         let lastFooterInfoTrigger = null;
 
         function closeFooterInfoModal() {
@@ -472,6 +622,12 @@
             if (lastFooterInfoTrigger) {
                 lastFooterInfoTrigger.focus();
             }
+        }
+
+        function closeCardPaymentModal() {
+            if (!cardPaymentModal) return;
+            cardPaymentModal.classList.remove('active');
+            cardPaymentModal.setAttribute('aria-hidden', 'true');
         }
 
         if (footerInfoLinks.length && footerInfoModal) {
@@ -555,9 +711,47 @@
                 }
             });
 
+            openCardPayment && openCardPayment.addEventListener('click', () => {
+                closeFooterInfoModal();
+                if (cardPaymentModal) {
+                    cardPaymentModal.classList.add('active');
+                    cardPaymentModal.setAttribute('aria-hidden', 'false');
+                    cardPaymentClose && cardPaymentClose.focus();
+                }
+            });
+
+            cardPaymentClose && cardPaymentClose.addEventListener('click', closeCardPaymentModal);
+
+            cardPaymentModal && cardPaymentModal.addEventListener('click', (event) => {
+                if (event.target === cardPaymentModal) {
+                    closeCardPaymentModal();
+                }
+            });
+
+            showAccountFields && showAccountFields.addEventListener('click', () => {
+                if (!cardAccountDetails) return;
+                cardAccountDetails.hidden = false;
+                if (cardPaymentStatus) {
+                    cardPaymentStatus.textContent = 'Recuerda ingresar la dirección de envío en los campos de su cuenta.';
+                }
+                cardAccountDetails.querySelector('input')?.focus();
+            });
+
+            cardPaymentForm && cardPaymentForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                if (cardPaymentStatus) {
+                    cardPaymentStatus.textContent = 'Cuenta creada en la maqueta. No se enviaron ni guardaron datos.';
+                }
+                cardPaymentForm.reset();
+                if (cardAccountDetails) {
+                    cardAccountDetails.hidden = true;
+                }
+            });
+
             document.addEventListener('keydown', (event) => {
                 if (event.key === 'Escape') {
                     closeFooterInfoModal();
+                    closeCardPaymentModal();
                 }
             });
         }
